@@ -1,0 +1,489 @@
+@import "tailwindcss";
+
+/* Use class-based dark mode instead of system preference */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ===== Design System Tokens ===== */
+:root {
+  /* Surfaces */
+  --color-surface: #fdf8f8;
+  --color-surface-dim: #ddd9d8;
+  --color-surface-bright: #fdf8f8;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f3f2;
+  --color-surface-container: #f1edec;
+  --color-surface-container-high: #ebe7e6;
+  --color-surface-container-highest: #e5e2e1;
+
+  /* On-Surface */
+  --color-on-surface: #1c1b1b;
+  --color-on-surface-variant: #444748;
+  --color-inverse-surface: #313030;
+  --color-inverse-on-surface: #f4f0ef;
+
+  /* Outline */
+  --color-outline: #747878;
+  --color-outline-variant: #c4c7c7;
+
+  /* Primary - Deep Premium Slate */
+  --color-primary: #1a1a1a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1c1b1b;
+  --color-on-primary-container: #858383;
+  --color-inverse-primary: #c8c6c5;
+
+  /* Secondary - Metallic Gold */
+  --color-secondary: #735c00;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fed65b;
+  --color-on-secondary-container: #745c00;
+  --color-gold: #d4af37;
+
+  /* Tertiary */
+  --color-tertiary: #000000;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #1c1b1a;
+  --color-on-tertiary-container: #868382;
+
+  /* Error */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Background */
+  --color-background: #ffffff;
+  --color-on-background: #1c1b1b;
+
+  /* Surface Variant */
+  --color-surface-variant: #e5e2e1;
+
+  /* PRD Specific Colors */
+  --color-slate-white: #f8f9fa;
+  --color-soft-cool-grey: #e9ecef;
+  --color-deep-matte-charcoal: #212529;
+  --color-amber-gold: #d4af37;
+
+  /* Spacing */
+  --spacing-unit: 8px;
+  --container-max: 1280px;
+  --gutter-desktop: 24px;
+  --gutter-tablet: 20px;
+  --gutter-mobile: 16px;
+  --margin-desktop: 64px;
+  --margin-tablet: 40px;
+  --margin-mobile: 20px;
+  --section-gap: 120px;
+
+  /* Border Radius */
+  --radius-sm: 0.125rem;
+  --radius-default: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  /* Shadows - Level 2 Ambient */
+  --shadow-level-2: 0 4px 30px rgba(26, 26, 26, 0.1);
+
+  /* Transitions */
+  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Dark Mode Overrides ===== */
+.dark {
+  --color-surface: #141313;
+  --color-surface-dim: #1c1b1b;
+  --color-surface-bright: #3b3a3a;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-low: #1c1b1b;
+  --color-surface-container: #212020;
+  --color-surface-container-high: #2b2a2a;
+  --color-surface-container-highest: #363535;
+
+  --color-on-surface: #e5e2e1;
+  --color-on-surface-variant: #c4c7c7;
+  --color-inverse-surface: #e5e2e1;
+  --color-inverse-on-surface: #313030;
+
+  --color-outline: #8d9191;
+  --color-outline-variant: #444748;
+
+  --color-primary: #c8c6c5;
+  --color-on-primary: #2b2a2a;
+  --color-primary-container: #3b3a3a;
+  --color-on-primary-container: #e5e2e1;
+  --color-inverse-primary: #1c1b1b;
+
+  --color-secondary: #fed65b;
+  --color-on-secondary: #3b2e00;
+  --color-secondary-container: #544300;
+  --color-on-secondary-container: #ffdd70;
+
+  --color-tertiary: #c8c6c5;
+  --color-on-tertiary: #2b2a2a;
+  --color-tertiary-container: #3b3a3a;
+  --color-on-tertiary-container: #e5e2e1;
+
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+
+  --color-background: #141313;
+  --color-on-background: #e5e2e1;
+  --color-surface-variant: #444748;
+
+  --color-slate-white: #1c1b1b;
+  --color-soft-cool-grey: #2b2a2a;
+  --color-deep-matte-charcoal: #e5e2e1;
+
+  --shadow-level-2: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.dark body {
+  background-color: #141313;
+  color: #e5e2e1;
+}
+
+/* Dark mode overrides for custom utility classes */
+.dark .glassmorphic {
+  background: rgba(20, 19, 19, 0.85);
+}
+
+.dark .shadow-ambient {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.dark .btn-secondary {
+  background-color: #e5e2e1;
+  color: #1a1a1a;
+}
+
+.dark .btn-secondary:hover {
+  background-color: #ffffff;
+}
+
+.dark input[type="range"].gold-slider {
+  background: #444748;
+}
+
+/* @theme directive for Tailwind v4 */
+@theme inline {
+  --color-surface: var(--color-surface);
+  --color-surface-dim: var(--color-surface-dim);
+  --color-surface-bright: var(--color-surface-bright);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-inverse-surface: var(--color-inverse-surface);
+  --color-inverse-on-surface: var(--color-inverse-on-surface);
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+  --color-primary: #1a1a1a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1c1b1b;
+  --color-on-primary-container: #858383;
+  --color-inverse-primary: #c8c6c5;
+  --color-secondary: #735c00;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fed65b;
+  --color-on-secondary-container: #745c00;
+  --color-gold: #d4af37;
+  --color-tertiary: #000000;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #1c1b1a;
+  --color-on-tertiary-container: #868382;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #ffffff;
+  --color-on-background: #1c1b1b;
+  --color-surface-variant: #e5e2e1;
+  --color-slate-white: #f8f9fa;
+  --color-soft-cool-grey: #e9ecef;
+  --color-deep-matte-charcoal: #212529;
+  --color-amber-gold: #d4af37;
+
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  --radius-sm: 0.125rem;
+  --radius-default: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  --animate-fade-in: fade-in 0.6s ease-out;
+  --animate-slide-up: slide-up 0.6s ease-out;
+  --animate-scale-in: scale-in 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Base Styles ===== */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-deep-matte-charcoal);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Premium focus styles */
+  *:focus-visible {
+    outline: 2px solid var(--color-amber-gold);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-outline-variant);
+    border-radius: var(--radius-full);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-outline);
+  }
+}
+
+/* ===== Utility Classes ===== */
+@layer utilities {
+  .container-premium {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .container-premium {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-premium {
+      padding-left: 64px;
+      padding-right: 64px;
+    }
+  }
+
+  .text-display-lg {
+    font-family: "Montserrat", sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  @media (min-width: 768px) {
+    .text-display-lg {
+      font-size: 64px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .text-headline-xl {
+    font-family: "Montserrat", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  @media (min-width: 768px) {
+    .text-headline-xl {
+      font-size: 32px;
+    }
+  }
+
+  .text-headline-md {
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .text-body-lg {
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .text-body-md {
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .text-label-caps {
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .text-button {
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+
+  /* Premium glassmorphic effect */
+  .glassmorphic {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* Ambient shadow */
+  .shadow-ambient {
+    box-shadow: 0 4px 30px rgba(26, 26, 26, 0.1);
+  }
+
+  /* Section spacing */
+  .section-gap {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  @media (min-width: 768px) {
+    .section-gap {
+      padding-top: 120px;
+      padding-bottom: 120px;
+    }
+  }
+
+  /* Gold accent gradient for buttons */
+  .btn-gold {
+    background-color: #d4af37;
+    color: #1a1a1a;
+    transition: all var(--transition-smooth);
+  }
+
+  .btn-gold:hover {
+    background-color: #c4a032;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+  }
+
+  .btn-gold:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    transition: all var(--transition-smooth);
+  }
+
+  .btn-secondary:hover {
+    background-color: #333333;
+    box-shadow: 0 4px 20px rgba(26, 26, 26, 0.2);
+  }
+
+  .btn-ghost {
+    border: 1px solid #1a1a1a;
+    color: #1a1a1a;
+    transition: all var(--transition-smooth);
+  }
+
+  .btn-ghost:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+  }
+
+  /* Trust badge glow */
+  .trust-glow {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  /* Gold slider */
+  input[type="range"].gold-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #e5e2e1;
+    border-radius: 2px;
+    outline: none;
+  }
+
+  input[type="range"].gold-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #d4af37;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+    transition: all var(--transition-smooth);
+  }
+
+  input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+  }
+
+  input[type="range"].gold-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #d4af37;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+  }
+
+  /* Vehicle card image overlay gradient */
+  .vehicle-overlay {
+    background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, transparent 50%);
+  }
+}
